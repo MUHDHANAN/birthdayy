@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        /* General Theme and Centering */
+        body {
+            margin: 0;
+            padding: 15px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #F8C8DC;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .book-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* The Book itself */
+        .book {
+            position: relative;
+            width: 90vw;
+            max-width: 400px;
+            aspect-ratio: 2 / 3;
+            transition: transform 0.5s;
+            perspective: 2500px;
+            transform-style: preserve-3d;
+        }
+
+        /* Each page in the book stack */
+        .paper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            transform-origin: left center;
+            transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            backface-visibility: hidden;
+        }
+        
+        /* Class for both images and videos to fill the page */
+        .page-image, .page-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .paper.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        /* Navigation Buttons Styling */
+        .nav-buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            background-color: #ffffff;
+            border: none;
+            color: #E7A1B0;
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #fff5f7;
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        
+        button:disabled {
+            background-color: #f0f0f0;
+            color: #cccccc;
+            cursor: not-allowed;
+            transform: scale(1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Media Query for smaller screens */
+        @media (max-width: 480px) {
+            .nav-buttons {
+                margin-top: 20px;
+                gap: 15px;
+            }
+
+            button {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="book-container">
+        <div class="book" id="book">
+            <div id="p1" class="paper"><img src="./img/book/1.png" alt="Page 1" class="page-image"></div>
+            <div id="p2" class="paper"><img src="./img/book/2.png" alt="Page 2" class="page-image"></div>
+            <div id="p3" class="paper"><img src="./img/book/3.png" alt="Page 3" class="page-image"></div>
+            <div id="p4" class="paper"><img src="./img/book/4.png" alt="Page 4" class="page-image"></div>
+            <div id="p5" class="paper"><img src="./img/book/5.png" alt="Page 5" class="page-image"></div>
+            <div id="p6" class="paper"><img src="./img/book/6.png" alt="Page 6" class="page-image"></div>
+            <div id="p7" class="paper"><img src="./img/book/7.png" alt="Page 7" class="page-image"></div>
+            <div id="p8" class="paper"><img src="./img/book/8.png" alt="Page 8" class="page-image"></div>
+            <div id="p9" class="paper"><img src="./img/book/9.png" alt="Page 9" class="page-image"></div>
+            <div id="p10" class="paper"><img src="./img/book/10.png" alt="Page 10" class="page-image"></div>
+            <div id="p11" class="paper"><img src="./img/book/11.png" alt="Page 11" class="page-image"></div>
+            
+            <div id="p12" class="paper">
+                <video class="page-video" src="./img/book/12.mp4" muted loop playsinline></video>
+            </div>
+            
+            <div id="p13" class="paper"><img src="./img/book/13.png" alt="Page 13" class="page-image"></div>
+            <div id="p14" class="paper"><img src="./img/book/14.png" alt="Page 14" class="page-image"></div>
+            <div id="p15" class="paper"><img src="./img/book/15.png" alt="Page 15" class="page-image"></div>
+            <div id="p16" class="paper"><img src="./img/book/16.png" alt="Page 16" class="page-image"></div>
+            <div id="p17" class="paper"><img src="./img/book/17.png" alt="Page 17" class="page-image"></div>
+            <div id="p18" class="paper"><img src="./img/book/18.png" alt="Page 18" class="page-image"></div>
+            <div id="p19" class="paper"><img src="./img/book/19.png" alt="Page 19" class="page-image"></div>
+            <div id="p20" class="paper"><img src="./img/book/20.png" alt="Page 20" class="page-image"></div>
+            <div id="p21" class="paper"><img src="./img/book/21.png" alt="Page 21" class="page-image"></div>
+            <div id="p22" class="paper"><img src="./img/book/22.png" alt="Page 22" class="page-image"></div>
+            <div id="p23" class="paper"><img src="./img/book/23.png" alt="Page 23" class="page-image"></div>
+            <div id="p24" class="paper"><img src="./img/book/24.png" alt="Page 24" class="page-image"></div>
+            <div id="p25" class="paper"><img src="./img/book/25.png" alt="Page 25" class="page-image"></div>
+            <div id="p26" class="paper"><img src="./img/book/26.png" alt="Page 26" class="page-image"></div>
+            <div id="p27" class="paper"><img src="./img/book/27.png" alt="Page 27" class="page-image"></div>
+            <div id="p28" class="paper"><img src="./img/book/28.png" alt="Page 28" class="page-image"></div>
+            <div id="p29" class="paper"><img src="./img/book/29.png" alt="Page 29" class="page-image"></div>
+            <div id="p30" class="paper"><img src="./img/book/30.png" alt="Page 30" class="page-image"></div>
+            <div id="p31" class="paper"><img src="./img/book/31.png" alt="Page 31" class="page-image"></div>
+            <div id="p32" class="paper"><img src="./img/book/32.png" alt="Page 32" class="page-image"></div>
+            <div id="p33" class="paper"><img src="./img/book/33.png" alt="Page 33" class="page-image"></div>
+            <div id="p34" class="paper"><img src="./img/book/34.png" alt="Page 34" class="page-image"></div>
+            <div id="p35" class="paper"><img src="./img/book/35.png" alt="Page 35" class="page-image"></div>
+            <div id="p36" class="paper"><img src="./img/book/36.png" alt="Page 36" class="page-image"></div>
+            <div id="p37" class="paper"><img src="./img/book/37.png" alt="Page 37" class="page-image"></div>
+            <div id="p38" class="paper"><img src="./img/book/38.png" alt="Page 38" class="page-image"></div>
+            <div id="p39" class="paper"><img src="./img/book/39.png" alt="Page 39" class="page-image"></div>
+            <div id="p40" class="paper"><img src="./img/book/40.png" alt="Page 40" class="page-image"></div>
+            <div id="p41" class="paper"><img src="./img/book/41.png" alt="Page 41" class="page-image"></div>
+
+            <div id="p42" class="paper">
+                <video class="page-video" src="./img/book/42.mp4" muted loop playsinline></video>
+            </div>
+
+            <div id="p43" class="paper">
+                 <video class="page-video" src="./img/book/43.mp4" muted loop playsinline></video>
+            </div>
+            
+            <div id="p44" class="paper"><img src="./img/book/44.png" alt="Page 44" class="page-image"></div>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prev-btn"> <i class="fas fa-arrow-left"></i></button>
+            <button id="next-btn"> <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // Get references to DOM elements
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const papers = document.querySelectorAll('.paper');
+        
+        // Event Listeners
+        prevBtn.addEventListener('click', goPrevPage);
+        nextBtn.addEventListener('click', goNextPage);
+        
+        // Business Logic
+        let currentIndex = 0;
+        const totalPapers = papers.length;
+
+        // Set initial z-index for all pages
+        papers.forEach((paper, index) => {
+            paper.style.zIndex = totalPapers - index;
+        });
+        
+        // Initialize button states and first page video
+        updateButtons();
+        playVideoOnCurrentPage();
+
+        function goNextPage() {
+            if (currentIndex < totalPapers) {
+                pauseVideoOnCurrentPage();
+                const paperToFlip = papers[currentIndex];
+                paperToFlip.classList.add('flipped');
+                currentIndex++;
+                updateButtons();
+                playVideoOnCurrentPage();
+            }
+        }
+        
+        function goPrevPage() {
+            if (currentIndex > 0) {
+                pauseVideoOnCurrentPage();
+                currentIndex--;
+                const paperToUnflip = papers[currentIndex];
+                paperToUnflip.classList.remove('flipped');
+                updateButtons();
+                playVideoOnCurrentPage();
+            }
+        }
+
+        function updateButtons() {
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === totalPapers;
+        }
+
+        // --- NEW VIDEO CONTROL FUNCTIONS ---
+
+        function playVideoOnCurrentPage() {
+            if (currentIndex < totalPapers) {
+                const currentPage = papers[currentIndex];
+                const video = currentPage.querySelector('video');
+                if (video) {
+                    video.play();
+                }
+            }
+        }
+
+        function pauseVideoOnCurrentPage() {
+            if (currentIndex < totalPapers) {
+                const currentPage = papers[currentIndex];
+                const video = currentPage.querySelector('video');
+                if (video) {
+                    video.pause();
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
